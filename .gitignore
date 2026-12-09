@@ -20,3 +20,4 @@ salesforce/force-app/main/default/settings/
 
 # Python bytecode
 __pycache__/
+node_modules/
