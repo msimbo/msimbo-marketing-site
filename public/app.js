@@ -264,7 +264,7 @@
 
     // With no upcoming sessions there is no date to pick, and the backend
     // rejects an info_session Lead without one. Capture the lead on the
-    // Cohort 2 waitlist instead, which requires no date.
+    // general waitlist instead, which requires no date.
     if (signupType === "info_session" && !sessions.length) {
       signupType = "waitlist";
     }
@@ -603,7 +603,7 @@
         if (!daytime) {
           setFieldError(
             "appDaytimeError",
-            "Daytime availability is required for this program. If you cannot attend Mon–Wed 10 AM–4 PM, the program is not a fit for Cohort 2.",
+            "Daytime availability is required for this program. If you cannot attend Mon–Wed 10 AM–4 PM, the program is not a fit right now.",
           );
           valid = false;
         }
