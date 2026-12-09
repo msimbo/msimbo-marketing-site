@@ -13,8 +13,8 @@
     <filterScope>Everything</filterScope>
     <filters>
         <field>RTS_Cohort__c</field>
-        <operation>equals</operation>
-        <value>RTS Cohort 2 · Fall 2026 · FY27-CY1</value>
+        <operation>contains</operation>
+        <value>FY27</value>
     </filters>
-    <label>RTS Cohort 2 · FY27-CY1 · All Leads</label>
+    <label>RTS-FY27 · All Leads</label>
 </ListView>
