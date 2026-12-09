@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paid_Holiday__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Marks a paid-holiday credit (one per enrolled learner per holiday), created by RTS_PaidHolidayService. Counts as one stipend day; not a real attendance.</description>
+    <label>Paid Holiday</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

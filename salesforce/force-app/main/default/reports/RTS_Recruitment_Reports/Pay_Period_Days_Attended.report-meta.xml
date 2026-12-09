@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <calculatedFormula>RowCount</calculatedFormula>
+        <datatype>number</datatype>
+        <developerName>FORMULA1</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>Days</masterLabel>
+        <scale>0</scale>
+    </aggregates>
+    <description>Days attended per learner for one 2-week pay period. To roll to the next period, change the dates in the Delivery Date filter. Unexcused absences (no record) are not shown here; see the biweekly email report.</description>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Day</dateGranularity>
+        <field>pmdm__ServiceDelivery__c.pmdm__AttendanceStatus__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>pmdm__ServiceDelivery__c.pmdm__Contact__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Pay Period Days Attended</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$pmdm__ServiceDelivery__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>pmdm__ServiceDelivery__c.pmdm__DeliveryDate__c</dateColumn>
+        <endDate>2026-11-15</endDate>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2026-11-02</startDate>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>pmdm__ServiceDelivery__c.pmdm__Contact__c</field>
+    </columns>
+    <columns>
+        <field>pmdm__ServiceDelivery__c.pmdm__DeliveryDate__c</field>
+    </columns>
+    <columns>
+        <field>pmdm__ServiceDelivery__c.pmdm__AttendanceStatus__c</field>
+    </columns>
+    <columns>
+        <field>pmdm__ServiceDelivery__c.Time_In__c</field>
+    </columns>
+    <columns>
+        <field>pmdm__ServiceDelivery__c.Time_Out__c</field>
+    </columns>
+    <columns>
+        <field>pmdm__ServiceDelivery__c.pmdm__Quantity__c</field>
+    </columns>
+    <description>Attendance records that did NOT earn a stipend day (no check-out, or checked out by 1:30pm ET). Fix a missing check-out or approve manually before running the stipend.</description>
+    <filter>
+        <criteriaItems>
+            <column>pmdm__ServiceDelivery__c.Day_Credit__c</column>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>0</value>
+        </criteriaItems>
+    </filter>
+    <format>Tabular</format>
+    <name>Stipend Days to Review</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$pmdm__ServiceDelivery__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <timeFrameFilter>
+        <dateColumn>pmdm__ServiceDelivery__c.pmdm__DeliveryDate__c</dateColumn>
+        <endDate>2026-11-15</endDate>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2026-11-02</startDate>
+    </timeFrameFilter>
+</Report>

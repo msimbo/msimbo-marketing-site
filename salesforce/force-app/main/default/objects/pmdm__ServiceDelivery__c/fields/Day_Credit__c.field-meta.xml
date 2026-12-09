@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Day_Credit__c</fullName>
+    <description>Stipend days earned: 1 for a paid holiday, or when Time Out is after 1:30pm Eastern; otherwise 0 (no check-out, or check-out the next day, counts as 0 and shows on the review report). Eastern offset is hardcoded (DST 2027-03-14 to 2027-11-07); extend the dates for later years.</description>
+    <formula>IF(Paid_Holiday__c, 1,
+IF(OR(ISBLANK(Time_Out__c), ISBLANK(pmdm__DeliveryDate__c)), 0,
+IF(AND(
+Time_Out__c &gt; DATETIMEVALUE(TEXT(pmdm__DeliveryDate__c) &amp; IF(AND(pmdm__DeliveryDate__c &gt;= DATE(2027,3,14), pmdm__DeliveryDate__c &lt; DATE(2027,11,7)), " 17:30:00", " 18:30:00")),
+Time_Out__c &lt; DATETIMEVALUE(TEXT(pmdm__DeliveryDate__c + 1) &amp; IF(AND(pmdm__DeliveryDate__c &gt;= DATE(2027,3,14), pmdm__DeliveryDate__c &lt; DATE(2027,11,7)), " 04:00:00", " 05:00:00"))
+), 1, 0)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Day Credit</label>
+    <precision>18</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

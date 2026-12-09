@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>pmdm__ServiceDelivery__c.Day_Credit__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>pmdm__ServiceDelivery__c.pmdm__Quantity__c</field>
+    </columns>
+    <description>Stipend days per learner for one pay period: a day counts when check-out is after 1:30pm ET; paid holidays count automatically. Hours are shown for reporting only. To roll to the next period, change the Delivery Date range.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>pmdm__ServiceDelivery__c.pmdm__Contact__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Stipend Days by Pay Period</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$pmdm__ServiceDelivery__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>pmdm__ServiceDelivery__c.pmdm__DeliveryDate__c</dateColumn>
+        <endDate>2026-11-15</endDate>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2026-11-02</startDate>
+    </timeFrameFilter>
+</Report>
