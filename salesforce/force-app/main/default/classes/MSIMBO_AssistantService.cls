@@ -13,6 +13,8 @@
 public without sharing class MSIMBO_AssistantService {
 
     public static final Set<String> ACTIVE_STAGES = new Set<String>{ 'Enrolled', 'Active' };
+    /** Learners who left; the period report still lists them for periods they were enrolled in. */
+    public static final Set<String> ENDED_STAGES = new Set<String>{ 'Withdrawn', 'Completed' };
     public static final String TIME_ZONE = 'America/New_York';
     static final Map<String, String> ABSENCE_KINDS = new Map<String, String>{
         'absent' => 'Absent', 'late' => 'Late', 'leaving_early' => 'Leaving early'
@@ -371,6 +373,8 @@ public without sharing class MSIMBO_AssistantService {
      * is a paid day for every student, so it counts as attended.
      * A class day is attended if the student has any Present / Late / Left Early delivery that day,
      * excused if they only have an Excused Absence, and unexcused otherwise (including no record at all).
+     * Learners who withdrew or finished are listed for any period that overlaps their engagement,
+     * counted only up to their end date.
      * At risk = more than AT_RISK_ABSENCES unexcused class days from cohort start through the period end.
      */
     public static Map<String, Object> periodReport(Date periodStart) {
@@ -405,19 +409,22 @@ public without sharing class MSIMBO_AssistantService {
         // Pay days: the weekdays of the period (up to today, within the cohort dates).
         // Those with no class scheduled are paid for everyone.
         Integer payDays = 0, noClassDays = 0;
+        List<Date> noClassDates = new List<Date>();
         Date lastDay = periodTo < today() ? periodTo : today();
         if (c.pmdm__EndDate__c != null && c.pmdm__EndDate__c < lastDay) lastDay = c.pmdm__EndDate__c;
         for (Date d = periodFrom; d <= lastDay; d = d.addDays(1)) {
             if (!isWeekday(d)) continue;
             if (periodDays.contains(d)) payDays++;
-            else if (!scheduledDays.contains(d)) { payDays++; noClassDays++; }
+            else if (!scheduledDays.contains(d)) { payDays++; noClassDays++; noClassDates.add(d); }
             // a scheduled class later today is not counted yet
         }
         List<pmdm__ProgramEngagement__c> engagements = [
             SELECT Id, pmdm__Contact__c, pmdm__Contact__r.FirstName, pmdm__Contact__r.LastName, pmdm__Contact__r.Email,
-                   pmdm__Contact__r.Slack_User_Id__c
+                   pmdm__Contact__r.Slack_User_Id__c, pmdm__Stage__c, pmdm__EndDate__c
             FROM pmdm__ProgramEngagement__c
-            WHERE pmdm__ProgramCohort__c = :c.Id AND pmdm__Role__c = 'Client' AND pmdm__Stage__c IN :ACTIVE_STAGES
+            WHERE pmdm__ProgramCohort__c = :c.Id AND pmdm__Role__c = 'Client'
+              AND (pmdm__Stage__c IN :ACTIVE_STAGES
+                   OR (pmdm__Stage__c IN :ENDED_STAGES AND pmdm__EndDate__c >= :periodFrom))
             ORDER BY pmdm__Contact__r.LastName, pmdm__Contact__r.FirstName];
         Set<Id> contactIds = new Set<Id>();
         for (pmdm__ProgramEngagement__c e : engagements) contactIds.add(e.pmdm__Contact__c);
@@ -443,7 +450,10 @@ public without sharing class MSIMBO_AssistantService {
         for (pmdm__ProgramEngagement__c e : engagements) {
             Map<Date, String> m = dayStatus.containsKey(e.pmdm__Contact__c) ? dayStatus.get(e.pmdm__Contact__c) : new Map<Date, String>();
             Integer attended = 0, excused = 0, unexcused = 0, cumulative = 0;
+            // A learner who withdrew or finished counts only up to their end date.
+            Date until = ACTIVE_STAGES.contains(e.pmdm__Stage__c) ? null : e.pmdm__EndDate__c;
             for (Date d : classDays) {
+                if (until != null && d > until) continue;
                 String st = m.get(d);
                 if (st != 'A' && st != 'E') cumulative++;
                 if (!periodDays.contains(d)) continue;
@@ -451,7 +461,9 @@ public without sharing class MSIMBO_AssistantService {
                 else if (st == 'E') excused++;
                 else unexcused++;
             }
-            attended += noClassDays;
+            for (Date d : noClassDates) {
+                if (until == null || d <= until) attended++;
+            }
             Boolean atRisk = cumulative > AT_RISK_ABSENCES;
             if (atRisk) atRiskCount++;
             Integer open = openCheckouts.containsKey(e.pmdm__Contact__c) ? openCheckouts.get(e.pmdm__Contact__c) : 0;

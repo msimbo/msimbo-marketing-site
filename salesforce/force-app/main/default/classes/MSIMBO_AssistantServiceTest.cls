@@ -175,6 +175,22 @@ private class MSIMBO_AssistantServiceTest {
         System.assertEquals(0, row2.get('cumulativeUnexcused'));
     }
 
+    @IsTest
+    static void periodReportKeepsLearnersWhoLeftAfterThePeriod() {
+        pmdm__ProgramEngagement__c e = [SELECT Id FROM pmdm__ProgramEngagement__c WHERE pmdm__ProgramCohort__r.Name = 'ZZTEST Assistant Cohort' LIMIT 1];
+        String start = String.valueOf(Date.today().addDays(-14));
+        // Left after the period ended: still listed, with every no-class day.
+        update new pmdm__ProgramEngagement__c(Id = e.Id, pmdm__Stage__c = 'Withdrawn', pmdm__EndDate__c = Date.today());
+        Map<String, Object> cohort = findCohort(MSIMBO_AssistantService.periodReport(Date.valueOf(start)), 'ZZTEST Assistant Cohort');
+        List<Object> rows = (List<Object>) cohort.get('students');
+        System.assertEquals(1, rows.size(), 'withdrawn after the period is still reported');
+        System.assertEquals(cohort.get('noClassPaidDays'), ((Map<String, Object>) rows[0]).get('daysAttended'));
+        // Left before the period started: not listed.
+        update new pmdm__ProgramEngagement__c(Id = e.Id, pmdm__EndDate__c = Date.today().addDays(-20));
+        cohort = findCohort(MSIMBO_AssistantService.periodReport(Date.valueOf(start)), 'ZZTEST Assistant Cohort');
+        System.assertEquals(0, ((List<Object>) cohort.get('students')).size());
+    }
+
     static Map<String, Object> findCohort(Map<String, Object> report, String name) {
         for (Object o : (List<Object>) report.get('cohorts')) {
             Map<String, Object> c = (Map<String, Object>) o;
