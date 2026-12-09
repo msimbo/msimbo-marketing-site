@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Find the Zoom link in Moodle</label>
+    <protected>false</protected>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Due_Offset_Days__c</field>
+        <value xsi:type="xsd:double">4</value>
+    </values>
+    <values>
+        <field>Help_Text__c</field>
+        <value xsi:type="xsd:string">Zoom link for Thursday and Friday remote days and virtual sessions: https://us02web.zoom.us/j/89791170233?pwd=YEkbsJWMGTUdZBcvHjrTaMg4vkUGFV.1 (also in Moodle). To talk to someone one-to-one, book the MSIMBO office: https://meeting.calendarhero.com/msimbooffice</value>
+    </values>
+    <values>
+        <field>Item_Label__c</field>
+        <value xsi:type="xsd:string">Find the Zoom link in Moodle</value>
+    </values>
+    <values>
+        <field>Requires_Staff_Confirmation__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Section__c</field>
+        <value xsi:type="xsd:string">Week 1</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">220</value>
+    </values>
+</CustomMetadata>

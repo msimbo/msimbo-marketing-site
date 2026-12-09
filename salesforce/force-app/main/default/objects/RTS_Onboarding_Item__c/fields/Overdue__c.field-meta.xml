@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overdue__c</fullName>
+    <externalId>false</externalId>
+    <formula>AND(NOT(Completed__c), NOT(ISBLANK(Due_Date__c)), Due_Date__c &lt; TODAY())</formula>
+    <label>Overdue</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

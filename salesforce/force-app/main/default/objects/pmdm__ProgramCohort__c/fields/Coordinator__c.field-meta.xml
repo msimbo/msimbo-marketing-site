@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coordinator__c</fullName>
+    <description>Staff member who gets a task when a student in this cohort reports an absence through the MSIMBO Assistant.</description>
+    <inlineHelpText>Gets a Salesforce task when a student reports an absence through the MSIMBO Assistant.</inlineHelpText>
+    <label>Coordinator</label>
+    <required>false</required>
+    <type>Lookup</type>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Coordinated_Cohorts</relationshipName>
+</CustomField>

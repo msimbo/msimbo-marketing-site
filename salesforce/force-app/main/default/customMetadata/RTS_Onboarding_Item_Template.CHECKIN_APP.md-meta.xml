@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Check in and out with the ULEM Check-...</label>
+    <protected>false</protected>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Due_Offset_Days__c</field>
+        <value xsi:type="xsd:double">0</value>
+    </values>
+    <values>
+        <field>Help_Text__c</field>
+        <value xsi:type="xsd:string">Your PIN is the last 4 digits of your phone number. Check in when you arrive and check out when you leave, including on remote days.</value>
+    </values>
+    <values>
+        <field>Item_Label__c</field>
+        <value xsi:type="xsd:string">Check in and out with the ULEM Check-In app</value>
+    </values>
+    <values>
+        <field>Requires_Staff_Confirmation__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Section__c</field>
+        <value xsi:type="xsd:string">Week 1</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">170</value>
+    </values>
+</CustomMetadata>

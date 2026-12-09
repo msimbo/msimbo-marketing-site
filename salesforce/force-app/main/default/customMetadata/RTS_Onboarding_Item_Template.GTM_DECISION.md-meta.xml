@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Choose your lane</label>
+    <protected>false</protected>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Due_Offset_Days__c</field>
+        <value xsi:type="xsd:double">46</value>
+    </values>
+    <values>
+        <field>Help_Text__c</field>
+        <value xsi:type="xsd:string">Lane A is Salesforce and CRM admin, B is RevOps and marketing ops, C is customer success and implementation, D is GTM automation (optional, limited seats). Ask Dele for details.</value>
+    </values>
+    <values>
+        <field>Item_Label__c</field>
+        <value xsi:type="xsd:string">Choose your lane (A, B, C or D) by the end of Week 7</value>
+    </values>
+    <values>
+        <field>Requires_Staff_Confirmation__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Section__c</field>
+        <value xsi:type="xsd:string">Certifications</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">320</value>
+    </values>
+</CustomMetadata>

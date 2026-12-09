@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <label>MSIMBO n8n Integration</label>
-    <description>Run-as access for n8n (Lunacal Instructor Booking workflow): find RTS Applicant Leads, set interview time and Status, create coordinator Tasks. Also pre-authorizes users for the n8n External Client App.</description>
-    <hasActivationRequired>false</hasActivationRequired>
+    <classAccesses>
+        <apexClass>MSIMBO_AssistantApi</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>RTS_OnboardingApi</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Run-as access for n8n: Lunacal Instructor Booking (RTS Leads, interview time, coordinator Tasks) and the MSIMBO Assistant in Slack (RTS_OnboardingApi, MSIMBO_AssistantApi). Pre-authorizes users for the n8n External Client App.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Event.Description</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Event.WhoId</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>Lead.Email</field>
@@ -14,13 +30,13 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
-        <field>Lead.RTS_Instructor_Invite_Sent__c</field>
+        <editable>true</editable>
+        <field>Lead.RTS_Instructor_Interview_DateTime__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable>
-        <field>Lead.RTS_Instructor_Interview_DateTime__c</field>
+        <editable>false</editable>
+        <field>Lead.RTS_Instructor_Invite_Sent__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -33,6 +49,8 @@
         <field>Task.WhoId</field>
         <readable>true</readable>
     </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>MSIMBO n8n Integration</label>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>

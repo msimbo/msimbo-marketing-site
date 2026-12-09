@@ -10,6 +10,13 @@
 
 **If something looks different on screen:** The system may have been updated since this guide was written. When in doubt, ask Dele.
 
+> **What changed on October 20, 2026**
+>
+> - **Every new student gets an onboarding checklist** (34 items: enrolment documents, accounts, Week 1 tasks, certifications). Students tick items off by chatting with the **MSIMBO Assistant** in Slack. You see their progress on the Program Engagement. See [Section 6.12](#612-tracking-a-students-onboarding-checklist).
+> - **You confirm the enrolment documents.** When a student says they sent a document, it shows as Done; when it actually arrives, you tick **Received (Staff)**. See [Section 6.12](#612-tracking-a-students-onboarding-checklist).
+> - **Students can tell the assistant they will be absent, late or leaving early.** You get a Salesforce task for each notice, and absences show on their attendance as Excused Absence. See [Section 6.12](#612-tracking-a-students-onboarding-checklist).
+> - **When you enter a Lead by hand, pick the existing cohort** in the RTS Cohort box. Don't use "+ New RTS Cohort" from that box: it creates a second, empty cohort with the same name that isn't set up for classes.
+
 > **What changed on October 19, 2026**
 >
 > - **Cohorts have a new naming pattern:** `{Code} Cohort {n} · {Season} {Year} · FY{yy}-CY{c}`, e.g. **RTS Cohort 2 · Fall 2026 · FY27-CY1**. "Cohort 2" is the program's running count; "FY27-CY1" is ULEM's reporting cycle (the first cohort starting in fiscal year 2027, which runs July-June). Salesforce builds the name for you, see [Setting up a new cohort's name](#setting-up-a-new-cohorts-name) and the [Program and Cohort Naming Guide](https://wiki.ulem.org/doc/program-and-cohort-naming-guide-D4tdVU103w).
@@ -539,6 +546,38 @@ Each cohort has a **Student Campaign** (e.g. **RTS Cohort 2 · Fall 2026 · FY27
 
 The email is logged on each student's activity timeline. Don't add or remove campaign members by hand: change the student's Program Engagement stage instead, or the next change will undo yours.
 
+### 6.12 Tracking a student's onboarding checklist
+
+When a student is enrolled, Salesforce gives them an onboarding checklist with due dates set from the cohort start: the five enrolment documents, Slack, Moodle, the wiki, Week 1 accounts (HubSpot Education, HubSpot Academy, Google AI Essentials, O'Reilly), tools as each week reaches them, and the two required certifications. Students tick items off by telling the **MSIMBO Assistant** in Slack. Their word is trusted, except for the enrolment documents.
+
+**Where to see it:** open the student's **Program Engagement**. The **Onboarding** section shows **Onboarding Progress** (a percentage) and how many items are done. The **Onboarding Items** list below shows every item with its due date, **Done**, **Received (Staff)** and **Overdue**.
+
+**When an enrolment document arrives** (diploma/GED/transcripts, Social Security card, ID, signed Student Handbook, signed Partial Intake Form):
+
+1. Open the student's Program Engagement → **Onboarding Items**.
+2. Click the document's item (e.g. "Send a copy of your Social Security card") and click **Edit**.
+3. Tick **Received (Staff)**. Save.
+
+Salesforce fills in **Received On** and ticks **Done** if the student hadn't. Once you've ticked it, the student can't untick it from Slack. A document marked **Done** but not **Received (Staff)** means the student says they sent it and it hasn't been checked in yet.
+
+**You can tick any item yourself** (for example, a student tells you in person they've logged in to Moodle): edit the item and tick **Done**. **Done Via** shows **Staff** so you can tell it apart from a student's own tick. Ticking the Google AI Essentials or HubSpot RevOps certificate item also ticks the matching certificate box on the Program Engagement.
+
+**Every Friday at 3:00 PM** the assistant posts a summary in the private **#workforce-staff** Slack channel: who is behind on their checklist and on what, which documents students say they sent (check these in), who was late, absent, left early or missed a check-out that week, and which students it hasn't matched to Slack yet.
+
+**If a student isn't matched to Slack:** the assistant finds students by the email on their record. If they joined Slack with a different email, it asks them for the email they applied with. If that still doesn't match, it posts in #workforce-staff. To link them yourself: in Slack, open their profile → **⋯** → **Copy member ID** (starts with U). In Salesforce, open the student (the Person Account) and paste it into **Slack User ID**. Save.
+
+**What the assistant hands to you in #workforce-staff:** anything personal (money, housing, transport, childcare, health, family), a student who may miss class or withdraw, complaints, requests for exceptions, questions about grades or attendance, questions the wiki can't answer, and any student who starts to post a document or personal number in Slack (it tells them to delete it and email program-rts@ulem.org instead).
+
+**Absence notices:** students can tell the assistant they'll be absent, late or leaving early. For each notice you get a Salesforce **Task** "Absence notice: ..." on the student, dated that day, with their reason, and a short post in #workforce-staff. For an absence, that day's class is already recorded as **Excused Absence** on their attendance; change it to Unexcused Absence if that fits the attendance policy. If they come after all, checking in fills in that same record as Present or Late. For late or leaving early nothing is recorded in advance; the check-in app records their real times.
+
+**Asking the assistant:** in #workforce-staff, @mention the assistant with a question, for example "who hasn't sent their ID?" or "who was late this week?". It reads Salesforce and answers in the channel. It can't change records; do that in Salesforce.
+
+**Daily class post:** on class days at 7:45 AM it posts the day's plan in #rts-fall26, from that week's guide in the wiki.
+
+**How the assistant is set up** (for Dele): [MSIMBO Assistant (Slack)](https://wiki.ulem.org/doc/rts-slack-onboarding-assistant-fkqD1nLT1k).
+
+**Students reach the assistant** by sending it a direct message in Slack, or by @mentioning it in #rts-fall26 with a general question. In a direct message they can also ask about their own attendance and hours. Each weekday at 9:30 AM it sends a short reminder to students who have items overdue or due in the next three days.
+
 ---
 
 ## 7. The dashboard: what each widget means
@@ -845,3 +884,4 @@ Keep this guide open, and reach out anytime something doesn't match what you see
 - [RTS Automatic Enrolment: Edge Cases and Components](https://wiki.ulem.org/doc/rts-automatic-enrolment-edge-cases-and-components-huu7yiT2iq): how accepted applicants are enrolled, and setting up the next cohort
 - [Program and Cohort Naming Guide](https://wiki.ulem.org/doc/program-and-cohort-naming-guide-D4tdVU103w): how programs, cohorts and schedules are named, and why
 - [New Cohort Naming Checklist](https://wiki.ulem.org/doc/new-cohort-naming-checklist-I5dtUaGkgB): step-by-step naming when a new cohort opens
+* [MSIMBO Assistant (Slack)](https://wiki.ulem.org/doc/rts-slack-onboarding-assistant-fkqD1nLT1k): the MSIMBO Assistant in Slack (onboarding checklist, attendance, absence notices, staff questions) and setting it up for the next cohort

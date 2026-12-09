@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Slack_User_Id__c</fullName>
+    <description>The person's Slack member ID in ulem.slack.com (starts with U). Set by the Slack onboarding agent the first time it matches the student by email; staff can fill it in by hand (Slack profile > ... > Copy member ID).</description>
+    <externalId>true</externalId>
+    <label>Slack User ID</label>
+    <length>20</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+    <caseSensitive>false</caseSensitive>
+</CustomField>

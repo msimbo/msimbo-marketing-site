@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>domotosho@ulem.org</contactEmail>
+    <description>Server-to-server login for the Slack onboarding agent on n8n-cloud (n8n credential "Salesforce - ULEM Onboarding", generic OAuth2, client credentials). Runs as integration@ulem.org (MSIMBO n8n Integration permission set grants RTS_OnboardingApi).</description>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>MSIMBO Onboarding Agent</label>
+</ExternalClientApplication>

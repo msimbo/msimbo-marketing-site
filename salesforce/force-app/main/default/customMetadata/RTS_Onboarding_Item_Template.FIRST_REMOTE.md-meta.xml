@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Attend the Thursday Zoom standup (10:...</label>
+    <protected>false</protected>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Due_Offset_Days__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+    <values>
+        <field>Help_Text__c</field>
+        <value xsi:type="xsd:string">Remote days are Thursday and Friday, 10:00 to 4:00.</value>
+    </values>
+    <values>
+        <field>Item_Label__c</field>
+        <value xsi:type="xsd:string">Attend the Thursday Zoom standup (10:00) and post your check-out in Slack at 3:00</value>
+    </values>
+    <values>
+        <field>Requires_Staff_Confirmation__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Section__c</field>
+        <value xsi:type="xsd:string">Week 1</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">230</value>
+    </values>
+</CustomMetadata>

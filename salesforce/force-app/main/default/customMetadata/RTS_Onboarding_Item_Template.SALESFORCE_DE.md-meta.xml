@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Week 2: Salesforce Developer Edition</label>
+    <protected>false</protected>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Due_Offset_Days__c</field>
+        <value xsi:type="xsd:double">7</value>
+    </values>
+    <values>
+        <field>Help_Text__c</field>
+        <value xsi:type="xsd:string">Sign up at https://developer.salesforce.com/signup with your personal email, then sign in to Trailhead at https://trailhead.salesforce.com. Never put real people's information in it.</value>
+    </values>
+    <values>
+        <field>Item_Label__c</field>
+        <value xsi:type="xsd:string">Week 2: Create your free Salesforce Developer Edition org and sign in to Trailhead</value>
+    </values>
+    <values>
+        <field>Requires_Staff_Confirmation__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Section__c</field>
+        <value xsi:type="xsd:string">Tools as the program reaches them</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">255</value>
+    </values>
+</CustomMetadata>

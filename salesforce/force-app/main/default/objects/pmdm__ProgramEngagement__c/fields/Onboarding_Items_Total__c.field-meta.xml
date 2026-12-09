@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Onboarding_Items_Total__c</fullName>
+    <externalId>false</externalId>
+    <label>Onboarding Items</label>
+    <summaryForeignKey>RTS_Onboarding_Item__c.Program_Engagement__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

@@ -3,6 +3,11 @@
     <description>Full access to all RTS custom fields on Lead and Contact, plus the RTS_Cohort__c object. Assign to Lead Instructor, Program Coordinator, and Case Manager.</description>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Contact.Slack_User_Id__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Contact.RTS_Childcare_Barrier__c</field>
         <readable>true</readable>
     </fieldPermissions>

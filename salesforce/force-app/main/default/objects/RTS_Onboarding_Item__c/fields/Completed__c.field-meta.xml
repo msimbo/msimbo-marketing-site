@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Completed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked by the student in Slack (or by staff). For enrolment documents this means the student says they sent it; see Received (Staff).</description>
+    <externalId>false</externalId>
+    <label>Done</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
