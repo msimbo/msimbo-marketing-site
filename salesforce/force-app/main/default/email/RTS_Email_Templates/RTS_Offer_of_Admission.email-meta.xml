@@ -14,7 +14,7 @@
     <letterhead>RTS_Letterhead</letterhead>
     <name>RTS Offer of Admission</name>
     <style>none</style>
-    <subject>Congratulations, {!Lead.FirstName}. You&apos;ve been accepted to RTS Cohort 2.</subject>
+    <subject>Congratulations, {!Lead.FirstName}. You&apos;ve been accepted to the RTS Spring 2027 cohort.</subject>
     <type>text</type>
     <uiType>Aloha</uiType>
 </EmailTemplate>
